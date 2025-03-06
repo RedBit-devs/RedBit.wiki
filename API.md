@@ -2,13 +2,13 @@
 
 ### Some information
 - 🔒 Before the api route means it requires the Authorization header with a valid access token of the user
-- {{baseUrl}} in the URLs means the host (example: http://localhost:3000)
+- The base URL is not there but every endpoint is accesed like: `http://localhost:3000/api/XYZ`
 - The word before the API route means the type of the request
 
 ---
 
 # User
-## PUT {{baseUrl}}/api/user
+## PUT /api/user
 This request is used to create new users.
 For example a user registers
 
@@ -69,7 +69,7 @@ name: /^[a-zA-Z]{3,35}/                                                         
 }
 ```
 
-## POST {{baseUrl}}/api/user/login
+## POST /api/user/login
 
 ### Header
 ```http
@@ -104,14 +104,14 @@ password: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*#?&])[A-Za-z\d@$!%*#?&]{8,}
     "totalItems": 1,
     "items": [
       {
-        "token": "Bearer <JWT token>"
+        "token": "Bearer <JWT refreshToken>"
       }
     ]
   }
 }
 ```
 
-## 🔒 GET {{baseUrl}}/api/user/
+## 🔒 GET /api/user/
 Get data about the authorized user
 
 ### Returns
@@ -135,7 +135,7 @@ Get data about the authorized user
 }
 ```
 
-## GET  {{baseUrl}}/api/user/verifyEmail
+## GET  /api/user/verifyEmail
 Supposed to be sent to the user on the provided email to verify that it is owned by them
 ### Querry parameters
 ```
@@ -162,3 +162,263 @@ email  example@example.com
   }
 }
 ```
+---
+# Server
+## 🔒 PUT /api/server/
+This endpoint is used to create new servers
+### Headers
+```http
+Content-Type: application/json
+```
+### Body
+```http
+{
+    "name":"Example servername",
+    "picture": "https://i.pinimg.com/736x/71/e7/d4/71e7d4042683fbca02c8ad85666b0e33.jpg",
+    "visibility":"<public or private>"
+}
+```
+### Response
+```json
+{
+  "context": "Server/Create",
+  "method": "PUT",
+  "params": {
+    "name": "Example servername",
+    "picture": "https://i.pinimg.com/736x/71/e7/d4/71e7d4042683fbca02c8ad85666b0e33.jpg",
+    "visibility": "<public or private>"
+  },
+  "data": {
+    "totalItems": 1,
+    "fields": {
+      "id": {
+        "modelName": "Server",
+        "name": "id",
+        "typeName": "String",
+        "isList": false,
+        "isEnum": false
+      },
+      "name": {
+        "modelName": "Server",
+        "name": "name",
+        "typeName": "String",
+        "isList": false,
+        "isEnum": false
+      },
+      "picture": {
+        "modelName": "Server",
+        "name": "picture",
+        "typeName": "String",
+        "isList": false,
+        "isEnum": false
+      },
+      "description": {
+        "modelName": "Server",
+        "name": "description",
+        "typeName": "String",
+        "isList": false,
+        "isEnum": false
+      },
+      "visibility": {
+        "modelName": "Server",
+        "name": "visibility",
+        "typeName": "Visibility",
+        "isList": false,
+        "isEnum": true
+      },
+      "owner_id": {
+        "modelName": "Server",
+        "name": "owner_id",
+        "typeName": "String",
+        "isList": false,
+        "isEnum": false
+      }
+    },
+    "items": [
+      {
+        "id": "<Server id>",
+        "name": "Example servername",
+        "picture": "https://i.pinimg.com/736x/71/e7/d4/71e7d4042683fbca02c8ad85666b0e33.jpg",
+        "description": "<Description of the server>",
+        "visibility": "<public or private>",
+        "owner_id": "<Id of the owner>"
+      }
+    ]
+  }
+}
+```
+## 🔒 GET /api/server/:serverId
+Get information about the server if the authorized user is connected
+
+### Params
+```
+:serverId    The id of the server
+```
+### Returns
+```json
+{
+  "context": "Server/Get",
+  "method": "GET",
+  "params": {
+    "serverId": "<serverId>",
+    "userId": "<userId>"
+  },
+...
+```
+
+## 🔒 PUT /api/server/invite/
+To create an invite link to a server the user is connected to
+### Header
+```http
+Content-Type: application/json
+```
+### Body
+```http
+{
+    "lifetime": "<A number, represents the lifetime of an invite in miliseconds>",
+    "server_id":"<serverId>"
+}
+```
+### Returns
+```json
+{
+  "context": "Server/Invite/Create",
+  "method": "PUT",
+  "params": {
+    "lifetime": "<lifetime of request in miliseconds>",
+    "server_id": "<server id>"
+  },
+  "data": {
+    "totalItems": 1,
+    "fields": {
+      "id": {
+        "modelName": "Invite",
+        "name": "id",
+        "typeName": "String",
+        "isList": false,
+        "isEnum": false
+      },
+      "created_at": {
+        "modelName": "Invite",
+        "name": "created_at",
+        "typeName": "DateTime",
+        "isList": false,
+        "isEnum": false
+      },
+      "lifetime": {
+        "modelName": "Invite",
+        "name": "lifetime",
+        "typeName": "Int",
+        "isList": false,
+        "isEnum": false
+      },
+      "server_id": {
+        "modelName": "Invite",
+        "name": "server_id",
+        "typeName": "String",
+        "isList": false,
+        "isEnum": false
+      }
+    },
+    "items": [
+      {
+        "id": "<id if invite>",
+        "created_at": "2025-03-06T21:42:20.592Z",
+        "lifetime": "<lifetime of id in miliseconds>",
+        "server_id": "<server id>"
+      }
+    ]
+  }
+}
+```
+
+## 🔒 GET /api/server/invite/:id
+To accept an invite
+### Params
+```
+:id   The id of the invite
+```
+### Returns
+{
+  "context": "Server/Invite/",
+  "method": "GET",
+  "params": {
+    "inviteId": "<inviteId>"
+  },
+  "data": {
+    "totalItems": 1,
+    "fields": {
+      "created_at": {
+        "modelName": "Server_User_Connect",
+        "name": "created_at",
+        "typeName": "DateTime",
+        "isList": false,
+        "isEnum": false
+      },
+      "server_id": {
+        "modelName": "Server_User_Connect",
+        "name": "server_id",
+        "typeName": "String",
+        "isList": false,
+        "isEnum": false
+      },
+      "user_id": {
+        "modelName": "Server_User_Connect",
+        "name": "user_id",
+        "typeName": "String",
+        "isList": false,
+        "isEnum": false
+      }
+    },
+    "items": [
+      {
+        "created_at": "<Date of creation ISO format>",
+        "server_id": "<serverId>",
+        "user_id": "<userId>"
+      }
+    ]
+  }
+}
+
+## 🔒 PUT /api/token/refresh
+To get an access token by sending the refresh token.
+The acces token has a shorter lifetime so if it leaks is not as big of a problem.
+
+### Returns
+```json
+{
+  "context": "Token/Refresh",
+  "method": "GET",
+  "data": {
+    "totalItems": 1,
+    "items": [
+      {
+        "token": "Bearer <JWT access token>"
+      }
+    ]
+  }
+}
+```
+
+---
+
+# Error responses
+The error responses follow the same format everywhere
+
+```json
+{
+  "url": "<The URL wich from the error originates>",
+  "statusCode": "<error status code>",
+  "statusMessage": "<error status message>",
+  "message": "<error message>",
+  "stack": "",
+  "data": [
+    {
+      "domain": "",
+      "reason": "",
+      "message": ""
+    }
+  ]
+}
+```
+
