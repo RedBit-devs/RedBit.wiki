@@ -26,3 +26,14 @@ The homepage presents key information about RedBit:
 * Developer Team: Introduces the development team,, with brief descriptions and images.
 * Key Packages: Lists the technologies and services powering RedBit, including Prisma, Nuxt.js, and Supabase.
 
+
+# Chat page
+
+## Navigation panel
+
+The panel is found on the left side of the page.
+On the panel everything is dinamicly generated for the current user logged in.
+
+- The most left side has the server selector where the user can choose between the avalible servers or create its own.
+- The right side of that panel has the chat selector, if a server is selected it will list the avalible chatrooms that the user can join.
+- On the bottom, there is the user information and the button to navigate to the user settings. 
