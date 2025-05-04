@@ -339,6 +339,7 @@ To accept an invite
 :id   The id of the invite
 ```
 ### Returns
+```json
 {
   "context": "Server/Invite/",
   "method": "GET",
@@ -379,7 +380,7 @@ To accept an invite
     ]
   }
 }
-
+```
 ## 🔒 PUT /api/token/refresh
 To get an access token by sending the refresh token.
 The acces token has a shorter lifetime so if it leaks is not as big of a problem.
