@@ -264,6 +264,7 @@ Get information about the server if the authorized user is connected
     "userId": "<userId>"
   },
 ...
+}
 ```
 
 ## 🔒 PUT /api/server/invite/
